@@ -1,0 +1,27 @@
+{
+  "name": "clausediff",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ClauseDiff — spot the clause that costs you the prize. Deterministic contest/grant rules analyzer with snapshot diffing, built on Convex + Firecrawl.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "convex:dev": "convex dev",
+    "convex:deploy": "convex deploy",
+    "deploy": "npx @convex-dev/static-hosting deploy",
+    "deploy:dev": "npx @convex-dev/static-hosting upload --build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@convex-dev/static-hosting": "^0.2.2",
+    "convex": "^1.52.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

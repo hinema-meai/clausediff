@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClauseDiff — read the fine print before you build</title>
+  <meta name="description" content="Paste contest, hackathon or grant rules. ClauseDiff flags the traps (AI bans, rights grabs, hidden fees, deadline conflicts) and diffs every quiet edit. Deterministic rules, no LLM at runtime.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151b26'/%3E%3Crect x='6' y='8' width='8' height='4' rx='2' fill='%23e05252'/%3E%3Crect x='16' y='8' width='10' height='4' rx='2' fill='%2358b98a'/%3E%3Crect x='6' y='14' width='20' height='4' rx='2' fill='%23f5f0e6'/%3E%3Crect x='6' y='20' width='12' height='4' rx='2' fill='%23f5f0e6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css?v={{ engine_version }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#f5f0e6"/>
+        <rect x="5" y="8" width="9" height="4" rx="2" fill="#c01f1f"/>
+        <rect x="16" y="8" width="11" height="4" rx="2" fill="#1f7a4d"/>
+        <rect x="5" y="14" width="22" height="4" rx="2" fill="#151b26"/>
+        <rect x="5" y="20" width="13" height="4" rx="2" fill="#151b26"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">ClauseDiff</span>
+        <span class="brand-tag">Read the fine print before you build.</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="pill" id="conn-pill"><span class="dot" aria-hidden="true"></span><span id="conn-text">Connecting…</span></span>
+      <span class="top-stats" id="top-stats"></span>
+      <button class="btn ghost-light" id="reset-btn" type="button" title="Restore the three bundled sample documents">Reset demo</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Watched documents">
+      <div class="side-head">
+        <h2>Watched documents</h2>
+        <span class="count" id="doc-count">0</span>
+      </div>
+      <ul class="doc-list" id="doc-list"></ul>
+      <button class="btn primary block" id="scan-open" type="button">+ Check a new document</button>
+      <p class="side-note">Paste contest rules, grant calls or event terms. ClauseDiff flags the traps and diffs every quiet edit the organiser makes.</p>
+    </aside>
+
+    <section class="detail" id="detail" aria-live="polite">
+      <div id="detail-main"></div>
+      <div id="community"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>ClauseDiff ... deterministic rulebook, no LLM at runtime</span>
+    <span class="foot-sep">...</span>
+    <span>built for Build Break with Convex + Firecrawl</span>
+  </footer>
+
+  <!-- New document dialog -->
+  <dialog id="scan-dialog" class="dialog">
+    <form id="scan-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="scan-heading">Check a new document</h2>
+        <button type="button" class="icon-btn" id="scan-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <p class="dialog-sub">Paste the full rules or terms. Everything is analyzed by a deterministic rulebook on this server.</p>
+      <label class="field"><span class="flabel">Title</span>
+        <input id="scan-title" name="title" maxlength="140" placeholder="e.g. Summer Film Festival 2027 - rules" autocomplete="off">
+      </label>
+      <label class="field"><span class="flabel">Page URL <span class="opt">optional</span></span>
+        <input id="scan-url" name="url" maxlength="300" placeholder="https://..." autocomplete="off">
+      </label>
+      <label class="field"><span class="flabel">Rules text</span>
+        <textarea id="scan-text" name="text" rows="10" maxlength="60000" placeholder="Paste the full rules or terms here..."></textarea>
+      </label>
+      <div class="samples" id="scan-samples">
+        <span class="samples-label">No text handy? Try a sample:</span>
+        <button type="button" class="chip-btn" data-sample="festival">Film festival rules</button>
+        <button type="button" class="chip-btn" data-sample="edited">Festival rules, quietly edited</button>
+        <button type="button" class="chip-btn" data-sample="grant">Grant call</button>
+      </div>
+      <p class="form-error" id="scan-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="scan-cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="scan-submit">Analyze document</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Re-check dialog -->
+  <dialog id="recheck-dialog" class="dialog">
+    <form id="recheck-form" novalidate>
+      <div class="dialog-head">
+        <h2>Re-check this document</h2>
+        <button type="button" class="icon-btn" id="recheck-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <p class="dialog-sub">Paste the page again as it reads today. ClauseDiff stores a new snapshot and shows exactly what changed, word for word.</p>
+      <p class="recheck-target" id="recheck-target"></p>
+      <label class="field"><span class="flabel">Latest rules text</span>
+        <textarea id="recheck-text" rows="10" maxlength="60000" placeholder="Paste the latest version of the rules here..."></textarea>
+      </label>
+      <p class="form-error" id="recheck-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="recheck-cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="recheck-submit">Save snapshot and diff</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js?v={{ engine_version }}" defer></script>
+</body>
+</html>

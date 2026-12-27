@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+convex/_generated/
+__pycache__/
+*.pyc
+app/data/clausediff.sqlite3
+app/data/clausediff.sqlite3-*
+.DS_Store
+*.log
+
+# Internal handoff material, kept out of the public repository
+HANDOFF.md
+SUBMISSION-DRAFT-EN.md
+qc/
+screenshots/
+SHA256SUMS.txt

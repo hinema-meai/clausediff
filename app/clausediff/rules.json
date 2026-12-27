@@ -1,0 +1,505 @@
+{
+  "version": "1.0.0",
+  "name": "ClauseDiff Rulebook",
+  "maxScore": 100,
+  "verdicts": [
+    {
+      "key": "trap_alert",
+      "min": 65,
+      "label": "TRAP ALERT",
+      "line": "Serious traps found. Fix or ask about these before you build."
+    },
+    {
+      "key": "high_risk",
+      "min": 40,
+      "label": "HIGH RISK",
+      "line": "Several clauses work against you. Read each finding first."
+    },
+    {
+      "key": "check",
+      "min": 18,
+      "label": "CHECK CAREFULLY",
+      "line": "A few clauses need a closer look before you enter."
+    },
+    {
+      "key": "clear",
+      "min": 0,
+      "label": "LOOKS CLEAR",
+      "line": "No major traps found by the rulebook. Still read the fine print."
+    }
+  ],
+  "categories": {
+    "ai": { "label": "AI policy" },
+    "deadline": { "label": "Deadline" },
+    "rights": { "label": "Rights" },
+    "payout": { "label": "Payout" },
+    "fee": { "label": "Fees" },
+    "cost": { "label": "Extra cost" },
+    "eligibility": { "label": "Eligibility" },
+    "newness": { "label": "Newness" },
+    "exclusivity": { "label": "Exclusivity" },
+    "data": { "label": "Data & training" },
+    "law": { "label": "Disputes" }
+  },
+  "severities": {
+    "critical": { "label": "Critical", "rank": 5 },
+    "high": { "label": "High", "rank": 4 },
+    "medium": { "label": "Medium", "rank": 3 },
+    "low": { "label": "Low", "rank": 2 },
+    "info": { "label": "Info", "rank": 1 }
+  },
+  "aiPolicy": {
+    "context": [
+      "\\bAI\\b",
+      "artificial intelligence",
+      "생성형",
+      "인공지능",
+      "\\bLLM\\b",
+      "ChatGPT",
+      "Midjourney",
+      "machine[- ]generated",
+      "\\bAI[- ](?:generated|produced|made|assisted)\\b"
+    ],
+    "banned": [
+      "produced by methods excluding AI",
+      "produced[^.]{0,30}excluding AI",
+      "AI (?:tools|techniques|tools and techniques)[^.]{0,30}(?:prohibited|forbidden|banned|disallowed|not allowed|not permitted|may not|cannot|must not)",
+      "\\bAI\\b[^.]{0,40}(?:prohibited|forbidden|banned|disallowed|not allowed|not permitted)",
+      "(?:prohibit|forbid|ban|exclude|disallow)\\w*[^.]{0,40}\\bAI\\b",
+      "\\bno AI\\b",
+      "not (?:be )?(?:allowed|permitted)[^.]{0,30}AI (?:tools|generated)",
+      "(?:AI[- ]generated|AI[- ]produced|AI[- ]made)[^.]{0,60}(?:special award|separate award|evaluated only|only in the)",
+      "AI (?:generated|made) (?:works?|films?|entries)[^.]{0,50}(?:only|not eligible|ineligible)",
+      "AI[^.]{0,20}(?:금지|불가|제외)",
+      "(?:인공지능|AI)[^.]{0,20}사용[^.]{0,12}(?:금지|불가|허용되지|할 수 없)"
+    ],
+    "declare": [
+      "\\bdeclar\\w+",
+      "\\bdisclos\\w+",
+      "공개",
+      "고지",
+      "명시",
+      "신고"
+    ],
+    "allow": [
+      "(?:AI|artificial intelligence)[^.]{0,30}(?:tools?|use)?[^.]{0,30}(?:welcome|permitted|allowed|accepted|eligible|encouraged)",
+      "(?:may|can|allowed to|permitted to)[^.]{0,25}(?:use|using)[^.]{0,25}(?:AI|artificial intelligence)",
+      "(?:use|using) (?:of )?(?:AI|artificial intelligence)[^.]{0,30}(?:permitted|allowed|welcome|acceptable)",
+      "(?:AI|인공지능)[^.]{0,20}(?:허용|사용 ?가능|활용 ?가능)"
+    ]
+  },
+  "deadline": {
+    "keywords": [
+      "deadline",
+      "due date",
+      "no later than",
+      "closes? (?:on|at|by)",
+      "closing date",
+      "final deadline",
+      "must be (?:submitted|received|entered|filed)",
+      "submit(?:ted)? by",
+      "entries (?:close|are due|due)",
+      "entry closes",
+      "submission deadline",
+      "마감",
+      "기한",
+      "제출 ?기한",
+      "까지 ?제출",
+      "截止",
+      "締切"
+    ]
+  },
+  "payoutIntl": {
+    "payoutContext": [
+      "\\bprizes?\\b",
+      "\\bawards?\\b",
+      "\\bcash\\b",
+      "gift card",
+      "\\bprize pool\\b",
+      "voucher",
+      "\\bawarded\\b",
+      "상금",
+      "시상",
+      "상품권"
+    ],
+    "paymentDetail": [
+      "bank transfer",
+      "wire transfer",
+      "wire\\b",
+      "paypal",
+      "\\bwise\\b",
+      "remit",
+      "payment method",
+      "paid (?:via|by|through|in)",
+      "transfer(?:red)? to (?:the )?(?:winner|recipient|account|your)",
+      "ship (?:to|it to) (?:you|the winner|winners|your address)",
+      "shipping (?:is|are|will be) (?:covered|paid|included|provided|free)",
+      "deliver(?:ed|y)? (?:to|of) (?:the )?(?:winner|recipient|address)",
+      "courier",
+      "송금",
+      "계좌 ?이체"
+    ]
+  },
+  "rules": [
+    {
+      "id": "rights_assignment",
+      "category": "rights",
+      "severity": "critical",
+      "weight": 26,
+      "title": "You sign away copyright ownership",
+      "why": "The rules transfer ownership of your work to the organiser, not just permission to show it.",
+      "question": "Will the copyright stay with the creator, or is ownership assigned to the organiser?",
+      "patterns": [
+        "assigns? (?:all |any |of )*(?:the )?(?:copyright|rights|ownership|intellectual property)",
+        "(?:copyright|ownership|intellectual property) (?:is|are|shall be|will be|becomes?) (?:assigned|transferred|vested)",
+        "transfer(?:s|red)? (?:of )?(?:all )?(?:copyright|ownership|rights) to",
+        "(?:work|entry|submission) (?:is|shall be) (?:a )?work made for hire",
+        "저작권[^.]{0,20}(?:양도|이전|귀속)"
+      ]
+    },
+    {
+      "id": "rights_broad_license",
+      "category": "rights",
+      "severity": "high",
+      "weight": 16,
+      "title": "Broad, open-ended licence to use your work",
+      "why": "The organiser gets a wide, free licence (often permanent and sublicensable) to copy, show or promote your work — not just to judge it.",
+      "question": "Is the licence non-exclusive and limited to judging and promoting this event, and when does it end?",
+      "patterns": [
+        "irrevocable[^.]{0,40}(?:licen[cs]e|right|permission|grant)",
+        "perpetual[^.]{0,40}(?:licen[cs]e|right|grant|use)",
+        "in perpetuity",
+        "sublicen[cs]",
+        "royalty[- ]free[^.]{0,60}(?:worldwide|any media|all media|use|reproduce|broadcast|publish)",
+        "worldwide[^.]{0,30}royalty[- ]free",
+        "grant[^.]{0,40}(?:right|licen[cs]e)[^.]{0,60}(?:reproduce|broadcast|adapt|distribute|sublicen|in any media|all media)",
+        "영구(?:적)?[^.]{0,20}(?:이용|사용|라이선스)",
+        "(?:무제한|전 ?세계)[^.]{0,20}(?:이용|사용)[^.]{0,10}(?:허락|허용|권리)"
+      ]
+    },
+    {
+      "id": "rights_exclusive",
+      "category": "rights",
+      "severity": "critical",
+      "weight": 24,
+      "title": "Exclusive rights demanded",
+      "why": "An exclusive licence can stop you from showing your own work anywhere else.",
+      "question": "Is the licence non-exclusive? May I keep showing and licensing my work elsewhere?",
+      "negate": ["non[- ]exclusive"],
+      "patterns": [
+        "(?<!non[- ])exclusive (?:licen[cs]e|rights?|ownership|use)",
+        "sole and exclusive rights",
+        "exclusively (?:granted|assigned|owned)",
+        "독점적[^.]{0,15}(?:권리|이용|사용)"
+      ]
+    },
+    {
+      "id": "payout_noncash",
+      "category": "payout",
+      "severity": "high",
+      "weight": 12,
+      "title": "Prizes are gifts or credit, not cash",
+      "why": "The 'prize' may be a gift card, voucher or credit with limits. Check what it is actually worth to you before you spend weeks on the entry.",
+      "question": "Which prize is cash, which is a gift card or credit, where can it be spent, and can it be shipped or paid to a winner abroad?",
+      "patterns": [
+        "(?:cannot|can not|may not) be (?:converted|exchanged) (?:in)?to cash",
+        "non[- ]transferable",
+        "non[- ]exchangeable",
+        "gift card",
+        "\\bvoucher\\b",
+        "(?:issued|paid|awarded) as (?:a )?(?:credit|credits|voucher|gift card)",
+        "credit(?:s)? (?:only|toward|towards)",
+        "상품권",
+        "기프트 ?카드",
+        "현금으로[^.]{0,10}(?:교환|지급)[^.]{0,8}(?:할 수 없|불가|않)"
+      ]
+    },
+    {
+      "id": "payout_pretax",
+      "category": "payout",
+      "severity": "low",
+      "weight": 4,
+      "title": "Prize amounts are before tax",
+      "why": "The listed amount is not what lands in your account. Taxes or transfer fees may be taken out first.",
+      "question": "Is the prize paid in full or before tax, and who covers taxes and transfer fees for a winner outside your country?",
+      "patterns": [
+        "before taxes?",
+        "pre[- ]tax",
+        "taxes are (?:the )?(?:responsibility|liability)",
+        "withholding",
+        "net of tax",
+        "세전",
+        "원천징수",
+        "세금[^.]{0,10}(?:공제|부담)"
+      ]
+    },
+    {
+      "id": "fee_required",
+      "category": "fee",
+      "severity": "high",
+      "weight": 15,
+      "title": "There is a fee to enter",
+      "why": "The call is not free. Add up every fee (per entry, per category, per person) before you commit.",
+      "question": "What is the total cost to enter (per entry, per category, per person), and is there a free category?",
+      "negate": [
+        "free of charge",
+        "no (?:entry|submission|registration|application) fee",
+        "entry is free",
+        "free to enter",
+        "no fee",
+        "waived",
+        "무료"
+      ],
+      "patterns": [
+        "(?:entry|submission|registration|processing|application) fee",
+        "fee of (?:USD|EUR|\\$|₩|£|\\d)",
+        "\\$\\s?\\d+[^.]{0,20}(?:to enter|per entry|per submission)",
+        "(?:a|an) fee (?:is|will be) (?:charged|required)",
+        "참가비",
+        "출품료",
+        "응모료",
+        "심사료"
+      ]
+    },
+    {
+      "id": "cost_shipping_on_entrant",
+      "category": "cost",
+      "severity": "high",
+      "weight": 13,
+      "title": "Winners pay the shipping",
+      "why": "The rules put delivery or material costs on the entrant — after you already won. That can cost more than the prize is worth.",
+      "question": "Which costs (DCP delivery, courier, customs) does the winner pay, and is shipping covered from my country?",
+      "patterns": [
+        "(?:entrant|winner|applicant|participant)s? (?:are|is|will be) responsible for[^.]{0,50}(?:cost|shipping|delivery|postage|expense)",
+        "cover all (?:associated )?(?:shipping|delivery|postal|postage) costs",
+        "shipping costs? (?:are|is) (?:the responsibility|paid by|borne by)",
+        "(?:shipping|postage|delivery) (?:costs?|fees?)[^.]{0,40}(?:paid|borne|covered) by (?:the )?(?:entrant|winner|participant)",
+        "at (?:the|their) own expense",
+        "우송 ?비용",
+        "배송비"
+      ]
+    },
+    {
+      "id": "extra_deliverables",
+      "category": "cost",
+      "severity": "medium",
+      "weight": 7,
+      "title": "Extra deliverables after you win",
+      "why": "Winning comes with paperwork and deadlines after the contest: posters, trailers, source files, DCPs or press kits.",
+      "question": "Exactly which files must the winner deliver, by when, and in what format?",
+      "patterns": [
+        "must (?:deliver|provide|submit|send)[^.]{0,70}(?:poster|trailer|press kit|synopsis|stills?|DCP|credits)",
+        "(?:required|selected) (?:materials|deliverables)",
+        "within \\d+ (?:business |working )?days[^.]{0,40}(?:deliver|submit|provide|accept|confirm|send)",
+        "additional (?:materials|deliverables|documents)"
+      ]
+    },
+    {
+      "id": "data_training",
+      "category": "data",
+      "severity": "critical",
+      "weight": 24,
+      "title": "Your work may be used to train AI models",
+      "why": "Submitting gives the organiser permission to feed your work into AI training. That can be worth more than the prize.",
+      "question": "Does the licence include a right to train AI models on the submitted work, and can I opt out?",
+      "patterns": [
+        "train(?:ing)? (?:a |an |the |its |their )?(?:AI|machine[- ]learning|ML|language|models?)",
+        "(?:AI|machine[- ]learning|model)[^.]{0,30}train",
+        "(?:materials|content|data|submission|entry)[^.]{0,30}(?:used|use)[^.]{0,20}(?:to )?train",
+        "improve (?:our |its |their )?(?:AI|models|algorithms)",
+        "(?:AI|인공지능)[^.]{0,15}(?:학습|훈련)"
+      ]
+    },
+    {
+      "id": "elig_residency_restricted",
+      "category": "eligibility",
+      "severity": "critical",
+      "weight": 22,
+      "title": "Residency restriction",
+      "why": "You may not be allowed to enter if you live outside the listed country or region. Check this before spending time on the entry.",
+      "question": "Can a team or individual living outside the listed region enter, and what proof of residency is required?",
+      "patterns": [
+        "open only to (?:legal )?(?:residents|citizens|nationals)",
+        "(?:limited|restricted) to (?:legal )?(?:residents|citizens|nationals)",
+        "(?:residents|citizens|nationals) of [A-Z][^.]{0,40}(?:only|eligible)",
+        "must (?:be a )?(?:resident|citizen)|must (?:live|reside) in",
+        "only (?:open )?(?:to )?residents",
+        "거주자만",
+        "국적[^.]{0,10}(?:제한|한정)",
+        "(?:국내|한국)[^.]{0,10}거주[^.]{0,10}(?:자|한정)"
+      ]
+    },
+    {
+      "id": "elig_excluded_regions",
+      "category": "eligibility",
+      "severity": "low",
+      "weight": 5,
+      "title": "Some regions are excluded",
+      "why": "The event is void where prize events are restricted by law. Check that your country is not on the list.",
+      "question": "Is my country eligible, and if not, can I enter without a prize?",
+      "patterns": [
+        "not open in (?:places|countries)[^.]{0,80}(?:law|OFAC|listed)",
+        "OFAC",
+        "(?:void|excluded|ineligible)[^.]{0,60}(?:Quebec|Russia|Crimea|Cuba|Iran|North Korea|Syria)"
+      ]
+    },
+    {
+      "id": "elig_age",
+      "category": "eligibility",
+      "severity": "low",
+      "weight": 2,
+      "title": "Age requirement",
+      "why": "There is an age limit or a consent rule for minors.",
+      "question": "Do I meet the age requirement, and is guardian consent accepted?",
+      "patterns": [
+        "\\b(?:1[89]|2[0-9]) or older\\b",
+        "must be (?:at least )?(?:1[89]|\\d{2}) (?:years old|or older)",
+        "under (?:18|21)[^.]{0,40}(?:parent|guardian|consent)",
+        "만 ?\\d+세 이상"
+      ]
+    },
+    {
+      "id": "newness_required",
+      "category": "newness",
+      "severity": "medium",
+      "weight": 10,
+      "title": "The work must be brand new",
+      "why": "Anything started or built before the event's start date is disqualified, even a side project you already have.",
+      "question": "What is the earliest date an existing project may have been started, and are pre-existing components allowed?",
+      "patterns": [
+        "(?:app|project|entry|film|work|submission|product) (?:has|have|must|should) (?:to )?be new",
+        "must be (?:a )?(?:brand )?new (?:app|project|work|film|entry|product|creation)",
+        "(?:created|built|produced|started|developed|made) (?:during|within|after|on or after)[^.]{0,40}(?:20\\d{2}|start date|event|hackathon|contest|deadline|january|february|march|april|may|june|july|august|september|october|november|december)",
+        "started (?:more than \\d+ (?:days|months) )?before[^.]{0,40}\\bno\\b",
+        "(?:initiated|commenced) (?:after|on or after)",
+        "이전에 (?:제작|시작|개발)[^.]{0,20}(?:불가|안 ?됨|제외)",
+        "신작[^.]{0,10}(?:한정|만)"
+      ]
+    },
+    {
+      "id": "prior_submission_banned",
+      "category": "newness",
+      "severity": "medium",
+      "weight": 7,
+      "title": "Prior publication or entry is restricted",
+      "why": "If your work was already published, screened or entered elsewhere, it may be rejected. Check what counts as 'published'.",
+      "question": "Does posting my work online or entering another contest disqualify it?",
+      "patterns": [
+        "previously (?:submitted|entered)[^.]{0,60}(?:may not|cannot|not eligible|disqualif)",
+        "(?:may not|cannot) be (?:resubmitted|re-?submitted|submitted again|re-?entered)",
+        "(?:films|works|entries)[^.]{0,40}(?:must not|may not)[^.]{0,40}(?:published|shared|screened|submitted)[^.]{0,30}(?:previously|elsewhere|before|online)",
+        "unpublished (?:works|films|entries|projects) only",
+        "미발표[^.]{0,10}(?:작|작품)[^.]{0,10}(?:한정|만)",
+        "(?:타 ?공모|다른 ?공모)[^.]{0,15}(?:수상|출품|제출)[^.]{0,10}(?:금지|불가|제한)"
+      ]
+    },
+    {
+      "id": "prior_funding_restricted",
+      "category": "newness",
+      "severity": "medium",
+      "weight": 7,
+      "title": "Previous funding disqualifies you",
+      "why": "If you already received a grant or prize for this work, you may not be eligible.",
+      "question": "Does earlier funding or a previous award for the same project disqualify the entry?",
+      "patterns": [
+        "(?:must not|may not|cannot) have (?:received|been awarded)[^.]{0,50}(?:funding|grant|prize|award)",
+        "not have received funding from",
+        "(?:기존|이전)[^.]{0,15}(?:지원|지원금|수혜)[^.]{0,15}(?:제외|불가|받은)"
+      ]
+    },
+    {
+      "id": "exclusivity_embargo",
+      "category": "exclusivity",
+      "severity": "high",
+      "weight": 12,
+      "title": "No other contests during review",
+      "why": "The rules block submitting the same work elsewhere for a period. You could lose both chances.",
+      "question": "May the entry be submitted to other contests while it is under review here?",
+      "patterns": [
+        "must not (?:be )?(?:submitted|entered|published|shared)[^.]{0,40}(?:elsewhere|another (?:contest|competition|festival)|other (?:contest|competition))",
+        "(?:may not|cannot) (?:be )?(?:submitted|entered) (?:to|in) (?:any )?(?:other|another)",
+        "exclusive to this (?:contest|competition|festival|event)",
+        "not (?:be )?available (?:online|publicly)[^.]{0,40}during",
+        "중복 ?(?:출품|응모|제출)[^.]{0,10}(?:금지|불가)"
+      ]
+    },
+    {
+      "id": "nda_confidential",
+      "category": "exclusivity",
+      "severity": "medium",
+      "weight": 6,
+      "title": "Confidentiality rule",
+      "why": "You may be asked to keep your entry or the judging process secret.",
+      "question": "What must stay confidential, and for how long?",
+      "patterns": [
+        "confidentiality (?:obligation|agreement|terms)",
+        "non[- ]disclosure agreement",
+        "\\bNDA\\b",
+        "must not disclose[^.]{0,40}(?:to any|outside|publicly)",
+        "비공개[^.]{0,10}(?:유지|의무|서약)"
+      ]
+    },
+    {
+      "id": "arbitration_forum",
+      "category": "law",
+      "severity": "low",
+      "weight": 3,
+      "title": "Foreign law or arbitration applies",
+      "why": "Disputes are settled under another country's law or arbitration, which is expensive to use from abroad.",
+      "question": "Which law and forum govern disputes, and is there a small-claims or local option?",
+      "patterns": [
+        "governed by the laws of",
+        "(?:subject to|under) (?:the )?(?:exclusive )?jurisdiction of",
+        "arbitration[^.]{0,40}(?:seat|venue|administered|settled)",
+        "준거법",
+        "관할 ?법원"
+      ]
+    }
+  ],
+  "positives": [
+    {
+      "id": "fee_free",
+      "category": "fee",
+      "label": "Free to enter",
+      "patterns": [
+        "entry is free",
+        "free of charge",
+        "no (?:entry|submission|registration|application) fee",
+        "free to enter",
+        "there is no fee",
+        "무료",
+        "참가비 ?없"
+      ],
+      "negate": ["fee (?:is|will be) (?:required|charged)"]
+    },
+    {
+      "id": "elig_worldwide",
+      "category": "eligibility",
+      "label": "Open worldwide",
+      "patterns": [
+        "open to (?:builders|creators|filmmakers|applicants|teams|individuals|everyone|all|artists|designers)[^.]{0,40}(?:everywhere|worldwide|all countries|around the world|from any country)",
+        "no (?:age or )?(?:geographical|geographic|nationality|country) restrictions?",
+        "open to (?:all )?(?:countries|nations) worldwide",
+        "전 ?세계",
+        "국적[^.]{0,10}불문"
+      ]
+    },
+    {
+      "id": "rights_nonexclusive",
+      "category": "rights",
+      "label": "Non-exclusive licence",
+      "patterns": ["non[- ]exclusive"]
+    },
+    {
+      "id": "copyright_kept",
+      "category": "rights",
+      "label": "Copyright stays with the creator",
+      "patterns": [
+        "copyright (?:remains|stays|is retained|remained)[^.]{0,30}(?:with|by)",
+        "(?:does|is) not transfer[^.]{0,30}copyright",
+        "copyright ownership is not transferred",
+        "저작권[^.]{0,12}(?:유지|보유)"
+      ]
+    }
+  ]
+}
