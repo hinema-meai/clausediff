@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-27T01:20:00Z
-- **Last updated:** 2026-12-27T23:02:00Z
+- **Last updated:** 2027-01-01T08:12:00Z
 
 ## Partner evidence
 
@@ -31,3 +31,6 @@ Created the Convex project `clausediff` and ran `npx convex dev --once` (schema,
 Checks re-run on Node 22.24.0 before the push: 81 Python tests OK, `python3 app/tools/sync_rules.py --check` OK, `node scripts/parity-check.mjs` ok true (4 analyses + diff), `npx tsc --noEmit` clean, `vite build` OK.
 
 Live URL verified end to end: the first load seeded the three sample documents and three trap reports (`documents.seedDemo`); the Northern Lights document showed risk 100, the +66 tracked-changes diff and 9 findings; "Check a new document" with the Grant call sample ran the Convex mutation and added a 100/100 TRAP ALERT document with 9 findings and the CET-to-KST deadline conversion; the `ingest:scanUrl` action fetched https://buildbreak.sh/index.md through Firecrawl (`/v2/scrape`, keyless, no FIRECRAWL_API_KEY set) and analysed 6,452 characters of markdown; "Reset demo" restored the seeded state (3 documents, 3 reports).
+
+### 2027-01-01 - 137a15e
+Week 3 submission check; no code changes since the 2026-12-27 deploy. Re-checked the live app at https://unique-boar-93.convex.site: the page returns 200, its JS and CSS bundles load, and the Convex deployment reports running; the deployed bundle carries the same interface text as `src/App.jsx`. Re-ran the 81 Python tests and `app/tools/sync_rules.py --check` on a fresh copy of this repository: all pass and the generated rules stay in sync (`app/tests/`, `convex/lib/rules.ts`).

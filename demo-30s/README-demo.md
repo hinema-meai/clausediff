@@ -3,7 +3,7 @@
 > **3줄 요약**
 > 1. **완료.** Build Break (Convex.dev) ClauseDiff 제출용 **30.000초 실제 화면 데모**를 로컬 0원(Playwright Chromium + Pillow + NumPy/SciPy + FFmpeg)으로 완성했다. 주 산출물은 `clausediff_demo_30s.mp4` (1920x1080, 30 fps, 900프레임, 30.000초, H.264 High yuv420p +faststart, AAC LC 48 kHz 스테레오, 18,235,969 bytes = 17.39 MiB), README 상단용 `clausediff_demo_12s.gif` (720x405, 12 fps, 144프레임, 12.000초, 6.93 MiB), `demo_contact_sheet.jpg` (2500x1806, 최종 MP4에서 25컷 직접 추출).
 > 2. **실제 화면.** 로컬 Flask + SQLite + SSE 앱을 `CLAUSEDIFF_STORE=memory`로 띄우고 Chromium(DSF 2, 1920x1080)으로 직접 조작해 22장의 플레이트를 캡처했다. 4컷은 ① 새 문서 붙여넣기와 분석(18개 규칙, 100점 TRAP ALERT, 발견 9건) ② 스냅샷 LCS 단어 diff(+66 risk, 취소선과 강조) ③ 마감일 충돌(7 Feb vs 15 Feb)과 시간대 변환(15 Jan 2027 17:00 PT = 16 Jan 2027 10:00 KST) ④ 두 탭 실시간 제보(SSE 반영 0.145초, 확인 수 0에서 1로 양쪽 탭 동기화)이다.
-> 3. **검증.** `work/qc_gate.py video` **exit 0**(WARN 0), `build/check_demo.py` 전 항목 PASS(`qc/demo-qc.txt`), 최종 MP4 오디오 **-14.0 LUFS / True Peak -1.2 dBFS / LRA 3.6 LU**, 자막 204개 문자 글리프 누락 0(tofu 0), 콘솔 오류 0. 원본 폴더는 무수정 보존(SHA256SUMS.txt 84/84 OK). 외부 업로드, GitHub push, 배포, 제출은 0건이다.
+> 3. **검증.** `work/qc_gate.py video` **exit 0**(WARN 0), `build/check_demo.py` 전 항목 PASS(`qc/demo-qc.txt`), 최종 MP4 오디오 **-14.0 LUFS / True Peak -1.2 dBFS / LRA 3.6 LU**, 자막 204개 문자 글리프 누락 0(tofu 0), 콘솔 오류 0. 원본 폴더는 무수정 보존(SHA256SUMS.txt 84/84 OK). 이 데모를 만든 작업에서는 외부 업로드, GitHub push, 제출은 0건이었다. ClauseDiff는 이후 Convex에 배포되어 라이브 앱 https://unique-boar-93.convex.site 와 공개 저장소 https://github.com/hinema-meai/clausediff 로 공개되어 있다(2027-01-01 HTTP 200 확인).
 
 ---
 
@@ -79,8 +79,8 @@ python3 build/check_demo.py
 
 ## 7. 정직 고지
 
-- 화면은 **로컬 Python 참조 구현(Flask + SQLite + SSE)**을 실제로 조작한 캡처다. Convex 배포판은 이 환경에 로그인이 없어 라이브 URL이 없으며, 제보 실시간은 같은 앱의 SSE 스트림으로 시연했고 화면 라벨도 "Local engine / live"로 정확히 표기되어 있다.
+- 화면은 **로컬 Python 참조 구현(Flask + SQLite + SSE)**을 실제로 조작한 캡처다. 같은 규칙서와 UI를 쓰는 Convex 배포판은 https://unique-boar-93.convex.site 에서 라이브로 동작한다(Convex deployment https://unique-boar-93.convex.cloud, 2027-01-01 페이지와 JS/CSS 번들 HTTP 200 확인). 이 데모의 제보 실시간은 로컬 앱의 SSE 스트림으로 시연했고 화면 라벨도 "Local engine / live"로 정확히 표기되어 있다.
 - 자막 카드, 강조 테두리, 하단 우측 콜아웃, 커서와 클릭 파문, 분할 화면 라벨은 후편집 오버레이이며 앱 자체에는 없는 요소다. 카메라 줌과 이동도 후편집이다.
 - 샘플 문서와 제보 별칭("open-call-watcher")은 앱에 들어 있는 합성 데이터다. 실명, 이메일, 전화번호 등 PII는 산출물에 0건이다.
 - 자막은 영어 헤드라인과 한국어 보조 문장이며, 심사용 제출 시 필요하면 `build/timeline.py`의 `CAPTIONS`만 고쳐 다시 렌더하면 된다.
-- 외부 업로드, GitHub push, 배포, Drive 업로드, 제출은 모두 0건이다.
+- 이 데모 제작 당시 외부 업로드, GitHub push, Drive 업로드, 제출은 모두 0건이었다. ClauseDiff는 이후 Convex에 배포 완료되어 라이브 앱 https://unique-boar-93.convex.site 가 HTTP 200으로 응답한다(2027-01-01 확인).
